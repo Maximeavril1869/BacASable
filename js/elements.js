@@ -95,3 +95,40 @@ export function buildPalette() {
   });
   return pal;
 }
+
+// ---- Mode Découverte : éléments de départ et recettes de fusion (recettes originales).
+export const STARTERS = ['terre', 'eau', 'feu', 'graine'];
+
+// [élément A, élément B, résultat] ; l'ordre n'a pas d'importance.
+export const RECIPES = [
+  ['eau', 'feu', 'vapeur'],
+  ['terre', 'feu', 'lave'],
+  ['lave', 'eau', 'pierre'],
+  ['terre', 'graine', 'herbe'],
+  ['feu', 'herbe', 'fumee'],
+  ['herbe', 'herbe', 'bois'],
+  ['bois', 'feu', 'braise'],
+  ['braise', 'eau', 'cendre'],
+  ['pierre', 'pierre', 'gravier'],
+  ['gravier', 'eau', 'sable'],
+  ['vapeur', 'pierre', 'glace'],
+  ['glace', 'vapeur', 'neige'],
+  ['pierre', 'lave', 'metal'],
+  ['bois', 'pierre', 'huile'],
+  ['huile', 'vapeur', 'gaz'],
+  ['fumee', 'eau', 'acide'],
+  ['huile', 'acide', 'nitro'],
+  ['nitro', 'bois', 'tnt'],
+  ['metal', 'pierre', 'mur'],
+  ['tnt', 'metal', 'bombe'],
+  ['vapeur', 'fumee', 'foudre'],
+  ['lave', 'gravier', 'seisme'],
+];
+
+export function recipeFor(a, b) {
+  return RECIPES.findIndex((r) => (r[0] === a && r[1] === b) || (r[0] === b && r[1] === a));
+}
+
+export const ALL_KEYS = [...ELEMENTS.filter((e) => e.key !== 'vide').map((e) => e.key), ...Object.keys(SPECIALS)];
+export const nameOf = (key) => (SPECIALS[key] ? SPECIALS[key].name : ELEMENTS[ID[key]].name);
+export const colorsOf = (key) => (SPECIALS[key] ? SPECIALS[key].colors : ELEMENTS[ID[key]].colors);

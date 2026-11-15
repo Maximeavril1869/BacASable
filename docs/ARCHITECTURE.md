@@ -23,3 +23,8 @@ replica/               recon, matrice de fonctionnalités, architecture
 
 ## Données locales
 `meta` (nom, taille, vignette, dates) et `data` (cellules + aux) dans IndexedDB ; réglages dans `localStorage`.
+
+## Mode Découverte
+- `elements.js` : `STARTERS`, `RECIPES` (paires → résultat), `recipeFor`, `ALL_KEYS`.
+- `app.js` : état `found` (éléments découverts) et `recipesFound` dans `localStorage` (`bacasable.discovery`) ; monde dédié d'identifiant `decouverte` ; analyse périodique du monde pour découvrir les éléments apparus par réaction ; feuille « Table de fusion ».
+- Test : tous les éléments sont atteignables depuis les 4 de départ (`tests/engine.test.js`).

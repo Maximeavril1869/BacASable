@@ -9,6 +9,7 @@ Ouvrir la page publiée par GitHub Pages (adresse du dépôt), puis « Ajouter �
 
 - 1 doigt : dessiner. 2 doigts : déplacer et zoomer.
 - Éléments : matériaux, liquides, gaz, feu, vie, explosifs, catastrophes (bombe, foudre, séisme).
+- **Mode Découverte** : tu pars de 4 éléments ; les réactions dans le monde et la table de fusion débloquent les 22 autres.
 - Les mondes sont enregistrés automatiquement sur l'appareil ; export et import par fichier.
 
 ## Développer

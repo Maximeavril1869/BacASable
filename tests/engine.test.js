@@ -59,3 +59,20 @@ for (const k of ['vide', 'prairie', 'volcan', 'desert', 'ocean']) {
   run(wd, 20);
 }
 console.log('Tests moteur : OK');
+
+// Mode Découverte : tout est atteignable depuis les 4 éléments de départ, sans doublon de recette
+{
+  const { STARTERS, RECIPES, ALL_KEYS, recipeFor } = await import('../js/elements.js');
+  const found = new Set(STARTERS);
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const [a, b, r] of RECIPES) if (found.has(a) && found.has(b) && !found.has(r)) { found.add(r); grew = true; }
+  }
+  const missing = ALL_KEYS.filter((k) => !found.has(k));
+  assert.deepEqual(missing, [], 'éléments inatteignables : ' + missing.join(', '));
+  const seen = new Set();
+  for (const [a, b] of RECIPES) { const k = [a, b].sort().join('+'); assert.ok(!seen.has(k), 'recette en double ' + k); seen.add(k); }
+  assert.ok(recipeFor('feu', 'eau') >= 0 && recipeFor('eau', 'feu') >= 0, 'ordre indifférent');
+  console.log('Recettes : OK (' + ALL_KEYS.length + ' éléments atteignables)');
+}

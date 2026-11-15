@@ -24,6 +24,7 @@
     <p class="tag">Crée, mélange, détruis.</p>
     <div class="menu-btns">
       <button class="big primary" data-go="templates">Nouveau monde</button>
+      <button class="big disc" id="btn-discovery">⚗️ Mode Découverte<small id="disc-count"></small></button>
       <button class="big" data-go="worlds">Mes mondes</button>
       <button class="big" data-go="settings">Réglages</button>
     </div>
@@ -57,6 +58,9 @@
     <div class="scroll">
       <h3>Vitesse de simulation par défaut</h3>
       <div class="seg" id="speed-seg"></div>
+      <h3>Mode Découverte</h3>
+      <p class="hint">Repart de zéro avec les 4 éléments de départ.</p>
+      <button class="big danger" id="btn-reset-disc">Réinitialiser la progression</button>
       <h3>Données</h3>
       <p class="hint">Tout reste sur cet appareil. Aucune donnée n'est envoyée.</p>
       <button class="big danger" id="btn-wipe">Effacer tous mes mondes</button>

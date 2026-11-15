@@ -13,7 +13,14 @@
 - Tests moteur : `node tests/engine.test.js` (chute du sable, conservation de l'eau, lave + eau, feu sur bois, eau éteint feu, TNT, modèles).
 - Vérification dans Chrome (viewport iPad) : menu, modèle Volcan, peinture d'eau qui dévale la pente, sauvegarde et liste des mondes, sans erreur console. Pas encore testé sur un vrai iPad.
 
+## 2026-11-15 (soir) — Mode Découverte
+- Question de l'utilisateur : le déblocage par fusion (type Little Alchemy) existe-t-il dans les originaux ? Non : dans The Sandbox les éléments se débloquent avec une monnaie (mana, karma) et les « fusions » sont des réactions physiques dans le monde. La version Steam a tout débloqué.
+- Décision : ajouter un **Mode Découverte** (bouton au menu), avec réactions dans le monde ET table de fusion combinées. Le bac libre reste entièrement débloqué.
+- Fonctionnement : 4 éléments de départ (terre, eau, feu, graine) ; un élément qui apparaît dans le monde par réaction est découvert (analyse toutes les 12 images) ; la table de fusion combine 2 éléments (22 recettes originales, 26 éléments atteignables, vérifié par test). Le mur ne se débloque que par fusion. Progression globale dans `localStorage`, monde dédié `decouverte` (caché de « Mes mondes »), réinitialisable dans les réglages.
+- Vérifié dans Chrome : compteur au menu, éléments verrouillés « ??? », découverte par réaction (fumée), fusion terre + feu = lave, message « Rien ne se passe » pour une recette inconnue.
+
 ## À faire
 - Test sur iPad Pro et iPhone (gestes, performance du grand monde).
 - Tornade, outil cercle, électricité, vie ambiante.
+- Mode Découverte : indices pour les recettes, succès éventuels.
 - Mode jeu avec héros (S06), campagne (S10), musique (S08), pixel art (S09).

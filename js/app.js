@@ -1,8 +1,8 @@
 import { World, generateTemplate } from './engine.js';
-import { ELEMENTS, ID, CATS, SPECIALS, buildPalette, ANIM } from './elements.js';
+import { ELEMENTS, ID, CATS, SPECIALS, buildPalette, ANIM, STARTERS, RECIPES, recipeFor, ALL_KEYS, nameOf, colorsOf } from './elements.js';
 import * as store from './store.js';
 
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
 
@@ -18,6 +18,7 @@ let currentView = 'menu';
 function show(name) {
   currentView = name;
   views.forEach((v) => $('#v-' + v).classList.toggle('hidden', v !== name));
+  if (name === 'menu') updateDiscCount();
   if (name === 'worlds') renderWorlds();
   if (name === 'settings') renderSettings();
   if (name === 'templates') renderTemplates();
@@ -113,14 +114,14 @@ function renderTemplates() {
 $('#tpl-create').onclick = async () => {
   const sz = SIZES.find((s) => s.key === pickSize);
   const wd = generateTemplate(pickTpl, sz.w, sz.h);
-  const list = await store.listWorlds();
+  const list = (await store.listWorlds()).filter((m) => m.id !== 'decouverte');
   const meta = { id: store.newId(), name: 'Monde ' + (list.length + 1), w: sz.w, h: sz.h, template: pickTpl, created: Date.now(), updated: Date.now(), thumb: '' };
   await enterEditor(meta, wd);
 };
 
 // ---------- S07 Mes mondes
 async function renderWorlds() {
-  const list = await store.listWorlds();
+  const list = (await store.listWorlds()).filter((m) => m.id !== 'decouverte');
   const box = $('#world-list'); box.innerHTML = '';
   $('#worlds-empty').classList.toggle('hidden', list.length > 0);
   list.forEach((m) => {
@@ -187,6 +188,12 @@ function renderSettings() {
   });
   $('#ver').textContent = 'BacASable v' + VERSION + ' · Tous droits réservés';
 }
+$('#btn-reset-disc').onclick = async () => {
+  if (await askConfirm('Réinitialiser le Mode Découverte ? Ta progression et son monde seront effacés.', 'Réinitialiser')) {
+    found = new Set(STARTERS); recipesFound = new Set(); saveDiscovery();
+    await store.deleteWorld('decouverte'); toast('Mode Découverte réinitialisé'); updateDiscCount();
+  }
+};
 $('#btn-wipe').onclick = async () => {
   if (await askConfirm('Effacer tous les mondes ? Cette action est définitive.', 'Tout effacer')) { await store.wipeAll(); toast('Mondes effacés'); }
 };
@@ -199,6 +206,85 @@ let view = { s: 1, tx: 0, ty: 0, fit: 1 };
 let tool = 'pinceau', sel = ID.sable, brushR = 3, paused = false, speedIdx = 1;
 let dirty = false, lastSave = 0;
 
+// ---------- Mode Découverte
+const TOTAL = ALL_KEYS.length;
+let discovery = false, scanN = 0;
+let found = new Set(STARTERS), recipesFound = new Set();
+try {
+  const d = JSON.parse(localStorage.getItem('bacasable.discovery') || 'null');
+  if (d && Array.isArray(d.found)) { found = new Set([...STARTERS, ...d.found.filter((k) => ALL_KEYS.includes(k))]); recipesFound = new Set(d.recipes || []); }
+} catch (e) { /* données illisibles : on repart des éléments de départ */ }
+const saveDiscovery = () => localStorage.setItem('bacasable.discovery', JSON.stringify({ found: [...found], recipes: [...recipesFound] }));
+function updateDiscCount() { $('#disc-count').textContent = `${found.size} / ${TOTAL} éléments découverts`; }
+function updateTitle() { $('#ed-title').textContent = discovery ? `Découverte · ${found.size}/${TOTAL}` : meta.name; }
+function unlock(key) {
+  if (found.has(key)) return;
+  found.add(key); saveDiscovery();
+  toast('Découverte : ' + nameOf(key) + ' !');
+  if (world) { updateTitle(); buildDock(); }
+}
+function scanDiscovery() {
+  const seen = new Uint8Array(ELEMENTS.length), c = world.cells;
+  for (let i = 0; i < c.length; i++) seen[c[i]] = 1;
+  for (let id = 1; id < seen.length; id++) {
+    const k = ELEMENTS[id].key;
+    if (seen[id] && k !== 'mur' && !found.has(k)) unlock(k); // apparu par réaction dans le monde
+  }
+}
+async function openDiscovery() {
+  const r = await store.loadWorld('decouverte');
+  if (r) { await enterEditor(r.meta, new World(r.meta.w, r.meta.h, new Uint8Array(r.data.cells), new Uint8Array(r.data.aux))); return; }
+  const wd = new World(256, 192);
+  wd.rect(0, 188, 255, 191, ID.mur);
+  await enterEditor({ id: 'decouverte', name: 'Mode Découverte', w: 256, h: 192, template: 'decouverte', created: Date.now(), updated: Date.now(), thumb: '' }, wd);
+  toast('Mélange des éléments pour en découvrir d\'autres');
+}
+$('#btn-discovery').onclick = openDiscovery;
+
+function openFusion() {
+  let a = null, b = null;
+  openSheet((s, done) => {
+    s.append(el('h4', '', '⚗️ Table de fusion'));
+    const slots = el('div', 'slots');
+    const sa = el('button', 'slot'), sb = el('button', 'slot'), plus = el('span', '', '+');
+    slots.append(sa, plus, sb); s.append(slots);
+    const msg = el('div', 'fmsg', 'Choisis deux éléments');
+    const grid = el('div', 'fgrid');
+    const rec = el('div', 'recipes');
+    const fuse = el('button', 'primary', 'Fusionner');
+    const close = el('button', '', 'Fermer');
+    const slotHtml = (k) => (k ? `<div class="sw" style="width:40px;height:22px;border-radius:6px;background:linear-gradient(135deg,${colorsOf(k)[0]},${colorsOf(k)[1] || colorsOf(k)[0]})"></div>${nameOf(k)}` : '?');
+    const refresh = () => {
+      sa.innerHTML = slotHtml(a); sb.innerHTML = slotHtml(b);
+      grid.innerHTML = '';
+      ALL_KEYS.filter((k) => found.has(k)).forEach((k) => {
+        const bt = el('button', 'el');
+        bt.innerHTML = `<div class="sw" style="background:linear-gradient(135deg,${colorsOf(k)[0]},${colorsOf(k)[1] || colorsOf(k)[0]})"></div>${nameOf(k)}`;
+        bt.onclick = () => { if (!a) a = k; else if (!b) b = k; else { a = k; b = null; } msg.textContent = ''; refresh(); };
+        grid.append(bt);
+      });
+      const lines = [...recipesFound].map((i) => RECIPES[i]).filter(Boolean).map(([x, y, r]) => `${nameOf(x)} + ${nameOf(y)} → ${nameOf(r)}`);
+      rec.textContent = lines.length ? 'Recettes trouvées : ' + lines.join(' · ') : '';
+    };
+    sa.onclick = () => { a = null; refresh(); };
+    sb.onclick = () => { b = null; refresh(); };
+    fuse.onclick = () => {
+      if (!a || !b) { msg.textContent = 'Choisis deux éléments'; return; }
+      const i = recipeFor(a, b);
+      if (i < 0) { msg.textContent = 'Rien ne se passe…'; return; }
+      const res = RECIPES[i][2];
+      recipesFound.add(i); saveDiscovery();
+      if (found.has(res)) msg.textContent = nameOf(res) + ' : déjà découvert';
+      else { unlock(res); msg.textContent = 'Nouveau ! ' + nameOf(res); }
+      a = null; b = null; refresh();
+    };
+    close.onclick = () => done(null);
+    s.append(msg, grid, rec, fuse, close);
+    refresh();
+  });
+}
+
+
 const TOOLS = [
   ['pinceau', '✏️ Pinceau'], ['gomme', '🧽 Gomme'], ['seau', '🪣 Seau'], ['ligne', '╱ Ligne'], ['rect', '▭ Rect.'], ['main', '✋ Déplacer'],
 ];
@@ -210,6 +296,11 @@ function buildDock() {
     b.onclick = () => { tool = k; buildDock(); };
     tools.append(b);
   });
+  if (discovery) {
+    const fb = el('button', '', '⚗️ Fusion');
+    fb.onclick = openFusion;
+    tools.append(fb);
+  }
   const size = el('label', 'size', 'Taille');
   const r = el('input'); r.type = 'range'; r.min = 1; r.max = 14; r.value = brushR;
   r.oninput = () => { brushR = +r.value; };
@@ -227,7 +318,14 @@ function buildDock() {
     const sp = SPECIALS[key];
     const def = sp || ELEMENTS[ID[key]];
     const on = sp ? sel === key : sel === ID[key];
-    const b = el('button', 'el' + (on ? ' on' : ''));
+    const locked = discovery && !found.has(key);
+    const b = el('button', 'el' + (on ? ' on' : '') + (locked ? ' locked' : ''));
+    if (locked) {
+      b.innerHTML = '<div class="sw"></div>???';
+      b.onclick = () => toast('Pas encore découvert');
+      elems.append(b);
+      return;
+    }
     b.innerHTML = `<div class="sw" style="background:linear-gradient(135deg,${def.colors[0]},${def.colors[1] || def.colors[0]})"></div>${def.name}`;
     b.onclick = () => { sel = sp ? key : ID[key]; if (tool === 'gomme' || tool === 'main') tool = 'pinceau'; buildDock(); };
     elems.append(b);
@@ -246,7 +344,9 @@ function fitView() {
 window.addEventListener('resize', () => { if (currentView === 'editor') fitView(); });
 
 async function enterEditor(m, wd) {
-  meta = m; world = wd; speedIdx = Math.max(0, SPEEDS.indexOf(settings.speed)); if (speedIdx < 0) speedIdx = 1;
+  meta = m; world = wd; discovery = m.id === 'decouverte';
+  if (discovery && typeof sel === 'number' && !found.has(ELEMENTS[sel].key)) sel = ID.terre;
+  speedIdx = Math.max(0, SPEEDS.indexOf(settings.speed)); if (speedIdx < 0) speedIdx = 1;
   paused = false;
   cv.width = ov.width = world.w; cv.height = ov.height = world.h;
   cv.style.width = ov.style.width = world.w + 'px'; cv.style.height = ov.style.height = world.h + 'px';
@@ -254,7 +354,7 @@ async function enterEditor(m, wd) {
   ctx = cv.getContext('2d'); octx = ov.getContext('2d');
   img = ctx.createImageData(world.w, world.h); buf32 = new Uint32Array(img.data.buffer);
   hash = new Uint8Array(world.w * world.h); for (let i = 0; i < hash.length; i++) hash[i] = (Math.random() * 256) | 0;
-  $('#ed-title').textContent = meta.name;
+  updateTitle();
   $('#ed-pause').textContent = '❚❚'; $('#ed-speed').textContent = SPEED_LABELS[speedIdx];
   show('editor'); buildDock();
   requestAnimationFrame(() => { fitView(); render(); });
@@ -275,7 +375,7 @@ async function persist() {
 }
 async function leaveEditor() {
   await persist();
-  world = null; meta = null;
+  world = null; meta = null; discovery = false;
   show('menu');
 }
 $('#ed-back').onclick = leaveEditor;
@@ -283,6 +383,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && wor
 window.addEventListener('pagehide', () => { if (world) persist(); });
 
 $('#ed-title').onclick = async () => {
+  if (discovery) return;
   const n = await askText('Nom du monde', meta.name);
   if (n) { meta.name = n; $('#ed-title').textContent = n; dirty = true; }
 };
@@ -410,6 +511,7 @@ function frame(t) {
     while (acc >= 1 && n < 6) { world.step(); acc -= 1; n++; }
     if (acc > 6) acc = 0;
   }
+  if (discovery && ++scanN % 12 === 0) scanDiscovery();
   stage.classList.toggle('quake', world.quake > 0);
   render();
   if (dirty && performance.now() - lastSave > 20000) persist();
