@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BacASable">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>BacASable</title>
+</head>
+<body>
+<div id="app">
+
+  <!-- S01 Menu principal -->
+  <section id="v-menu" class="view menu">
+    <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <h1>BacASable</h1>
+    <p class="tag">Crée, mélange, détruis.</p>
+    <div class="menu-btns">
+      <button class="big primary" data-go="templates">Nouveau monde</button>
+      <button class="big" data-go="worlds">Mes mondes</button>
+      <button class="big" data-go="settings">Réglages</button>
+    </div>
+  </section>
+
+  <!-- S02 Choix du modèle -->
+  <section id="v-templates" class="view hidden">
+    <header class="bar"><button class="back" data-go="menu">‹ Menu</button><h2>Nouveau monde</h2></header>
+    <div class="scroll">
+      <h3>Modèle</h3>
+      <div class="cards" id="tpl-cards"></div>
+      <h3>Taille du monde</h3>
+      <div class="seg" id="size-seg"></div>
+      <div class="actions"><button class="big primary" id="tpl-create">Créer le monde</button></div>
+    </div>
+  </section>
+
+  <!-- S07 Mes mondes -->
+  <section id="v-worlds" class="view hidden">
+    <header class="bar">
+      <button class="back" data-go="menu">‹ Menu</button><h2>Mes mondes</h2>
+      <button class="small" id="btn-import">Importer</button>
+      <input type="file" id="file-import" accept=".bacasable,.json,application/json" hidden>
+    </header>
+    <div class="scroll"><div class="cards worlds" id="world-list"></div><p class="empty hidden" id="worlds-empty">Aucun monde pour l'instant.</p></div>
+  </section>
+
+  <!-- S11 Réglages -->
+  <section id="v-settings" class="view hidden">
+    <header class="bar"><button class="back" data-go="menu">‹ Menu</button><h2>Réglages</h2></header>
+    <div class="scroll">
+      <h3>Vitesse de simulation par défaut</h3>
+      <div class="seg" id="speed-seg"></div>
+      <h3>Données</h3>
+      <p class="hint">Tout reste sur cet appareil. Aucune donnée n'est envoyée.</p>
+      <button class="big danger" id="btn-wipe">Effacer tous mes mondes</button>
+      <p class="hint ver" id="ver"></p>
+    </div>
+  </section>
+
+  <!-- S03 Éditeur -->
+  <section id="v-editor" class="view hidden editor">
+    <header class="bar">
+      <button class="back" id="ed-back">‹ Menu</button>
+      <button class="title" id="ed-title">Monde</button>
+      <button class="icon" id="ed-pause" aria-label="Pause">❚❚</button>
+      <button class="icon" id="ed-speed" aria-label="Vitesse">×1</button>
+      <button class="icon" id="ed-clear" aria-label="Vider">🗑</button>
+    </header>
+    <div id="stage">
+      <div id="world"><canvas id="cv"></canvas><canvas id="ov"></canvas></div>
+      <div id="flash"></div>
+    </div>
+    <footer class="dock">
+      <div class="tools" id="tools"></div>
+      <div class="cats" id="cats"></div>
+      <div class="elems" id="elems"></div>
+    </footer>
+  </section>
+</div>
+
+<div id="modal" class="hidden"><div class="sheet" id="sheet"></div></div>
+<div id="toast" class="hidden"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

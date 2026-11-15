@@ -1,36 +1,36 @@
 feature,area,priority,original,clone,notes
-Grille de simulation par pixels,simulation,must,yes,no,tableau typé + canvas
-Sable / terre / pierre (poudres et solides),simulation,must,yes,no,
-Eau et liquides (écoulement),simulation,must,yes,no,
-Lave et interactions eau-lave,simulation,must,yes,no,
-Feu et propagation sur plantes,simulation,must,yes,no,
-Gaz et vapeur,simulation,should,yes,no,
-Acide,simulation,should,yes,no,
-Plantes et croissance,simulation,should,yes,no,
+Grille de simulation par pixels,simulation,must,yes,yes,tableau typé + canvas
+Sable / terre / pierre (poudres et solides),simulation,must,yes,yes,
+Eau et liquides (écoulement),simulation,must,yes,yes,
+Lave et interactions eau-lave,simulation,must,yes,yes,
+Feu et propagation sur plantes,simulation,must,yes,yes,
+Gaz et vapeur,simulation,should,yes,yes,
+Acide,simulation,should,yes,yes,
+Plantes et croissance,simulation,should,yes,yes,
 Électricité et éléments tech (pile ampoule fil),simulation,could,yes,no,
-Explosifs (TNT C4 nitro),simulation,should,yes,no,
-Catastrophes (séisme foudre tornade),simulation,could,yes,no,
+Explosifs (TNT C4 nitro),simulation,should,yes,yes,
+Catastrophes (séisme foudre tornade),simulation,could,yes,partial,"séisme et foudre faits, tornade à faire"
 Vie ambiante (animaux prédateurs proies),simulation,could,yes,no,
-Pinceau avec taille réglable,édition,must,yes,no,
-Gomme,édition,must,yes,no,
-Remplissage seau,édition,should,yes,no,
-Formes (ligne rectangle cercle),édition,could,yes,no,
-Sélecteur d'éléments par catégorie,édition,must,yes,no,
-Pause / lecture / vitesse,édition,must,yes,no,
-Zoom et déplacement tactile,édition,must,yes,no,
-Mondes de plusieurs tailles (jusqu'à 10x),édition,should,yes,no,
-Templates de départ,édition,should,yes,no,
-Sauvegarde automatique locale,données,must,yes,no,IndexedDB
-Liste Mes mondes (renommer dupliquer supprimer),données,must,yes,no,
-Export / import de monde (fichier),données,could,partial,no,remplace la galerie en ligne
+Pinceau avec taille réglable,édition,must,yes,yes,
+Gomme,édition,must,yes,yes,
+Remplissage seau,édition,should,yes,yes,
+Formes (ligne rectangle cercle),édition,could,yes,partial,"ligne et rectangle faits, cercle à faire"
+Sélecteur d'éléments par catégorie,édition,must,yes,yes,
+Pause / lecture / vitesse,édition,must,yes,yes,
+Zoom et déplacement tactile,édition,must,yes,yes,
+Mondes de plusieurs tailles (jusqu'à 10x),édition,should,yes,partial,3 tailles (160x120 à 400x300)
+Templates de départ,édition,should,yes,partial,"5 modèles (vide, prairie, volcan, désert, océan) ; pixel art, musique, jeu à venir"
+Sauvegarde automatique locale,données,must,yes,yes,IndexedDB
+Liste Mes mondes (renommer dupliquer supprimer),données,must,yes,yes,
+Export / import de monde (fichier),données,could,partial,yes,remplace la galerie en ligne
 Mode jeu avec héros contrôlable,jeu,should,yes,no,
 Plateformes pointes portails,jeu,could,yes,no,
 Ennemis et collectibles,jeu,could,yes,no,
 Campagne de niveaux,jeu,could,yes,no,niveaux originaux
 Éditeur de musique chiptune,créatif,could,yes,no,
 Éditeur pixel art (100+ couleurs),créatif,could,yes,no,
-PWA installable hors ligne,technique,must,n/a,no,iPad Pro + iPhone
-Interface adaptée iPad et iPhone,technique,must,yes,no,
+PWA installable hors ligne,technique,must,n/a,yes,iPad Pro + iPhone
+Interface adaptée iPad et iPhone,technique,must,yes,yes,
 Galerie en ligne et notation,social,skip,yes,no,skip : réseau et communauté
 Boutique abonnement Premium Mana,monétisation,skip,yes,no,skip : gratuit et local
 Contenus sous licence (films personnages tiers),contenu,skip,yes,no,skip : licences

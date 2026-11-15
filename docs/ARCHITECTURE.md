@@ -1,26 +1,25 @@
 # Architecture — BacASable
 
-## Vue d'ensemble (cible v1, à confirmer par replica-architect)
+PWA statique (GitHub Pages), 100 % locale, sans build.
+
 ```
-PWA statique (GitHub Pages)
-├─ index.html + manifest + service worker   → installable, hors ligne
-├─ moteur de simulation                      → automate cellulaire sur Uint8Array/Uint16Array
-├─ rendu                                     → <canvas> 2D (ImageData), pas de framework lourd
-├─ interface                                 → menu, éditeur, sélecteur d'éléments, mes mondes
-└─ stockage                                  → IndexedDB (mondes, réglages, progression)
+index.html · style.css · manifest.webmanifest · sw.js
+js/
+├─ elements.js   définition des éléments (couleurs, états, densités, inflammabilité, catégories)
+├─ engine.js     simulation (automate cellulaire), outils de dessin, explosions, catastrophes, modèles de départ
+├─ store.js      IndexedDB : mondes (meta + data), export / import fichier
+└─ app.js        interface : vues, éditeur, gestes tactiles, rendu canvas, boucle
+tests/engine.test.js   tests du moteur (node)
+icons/                 icônes de l'app
+replica/               recon, matrice de fonctionnalités, architecture
 ```
 
-## Modules prévus
-| module | rôle |
-| --- | --- |
-| `sim/` | grille, table des éléments, règles d'interaction, boucle de mise à jour |
-| `render/` | dessin de la grille, zoom/déplacement, vignettes |
-| `ui/` | écrans S01–S11, barre d'outils, sélecteur |
-| `store/` | sauvegarde/chargement des mondes (IndexedDB), export/import fichier |
-| `game/` | héros, plateformes, niveaux (phase 2) |
-| `audio/` | éditeur de musique chiptune (phase 3) |
+## Fonctionnement du moteur
+- Grille = `Uint8Array` d'identifiants d'éléments + `Uint8Array` auxiliaire (durée de vie du feu, budget de croissance de l'herbe…).
+- Chaque image : parcours du bas vers le haut, un marqueur (`stamp`) empêche une cellule de bouger deux fois.
+- Quatre états : poudre (tombe et glisse), liquide (tombe, s'écoule, densités), gaz (monte), solide (fixe).
+- Réactions dans `react()` : feu, braise, lave, acide, explosifs, graine, herbe, vapeur, fumée.
+- Ajouter un élément : une ligne dans `elements.js` (+ une règle dans `react()` s'il réagit).
 
-## Principes
-- 100 % local, aucune donnée réelle, aucun réseau.
-- Éléments définis par données (couleur, état, densité, inflammabilité, règles) pour en ajouter facilement.
-- Code et assets originaux uniquement.
+## Données locales
+`meta` (nom, taille, vignette, dates) et `data` (cellules + aux) dans IndexedDB ; réglages dans `localStorage`.
