@@ -1,0 +1,37 @@
+feature,area,priority,original,clone,notes
+Grille de simulation par pixels,simulation,must,yes,no,tableau typé + canvas
+Sable / terre / pierre (poudres et solides),simulation,must,yes,no,
+Eau et liquides (écoulement),simulation,must,yes,no,
+Lave et interactions eau-lave,simulation,must,yes,no,
+Feu et propagation sur plantes,simulation,must,yes,no,
+Gaz et vapeur,simulation,should,yes,no,
+Acide,simulation,should,yes,no,
+Plantes et croissance,simulation,should,yes,no,
+Électricité et éléments tech (pile ampoule fil),simulation,could,yes,no,
+Explosifs (TNT C4 nitro),simulation,should,yes,no,
+Catastrophes (séisme foudre tornade),simulation,could,yes,no,
+Vie ambiante (animaux prédateurs proies),simulation,could,yes,no,
+Pinceau avec taille réglable,édition,must,yes,no,
+Gomme,édition,must,yes,no,
+Remplissage seau,édition,should,yes,no,
+Formes (ligne rectangle cercle),édition,could,yes,no,
+Sélecteur d'éléments par catégorie,édition,must,yes,no,
+Pause / lecture / vitesse,édition,must,yes,no,
+Zoom et déplacement tactile,édition,must,yes,no,
+Mondes de plusieurs tailles (jusqu'à 10x),édition,should,yes,no,
+Templates de départ,édition,should,yes,no,
+Sauvegarde automatique locale,données,must,yes,no,IndexedDB
+Liste Mes mondes (renommer dupliquer supprimer),données,must,yes,no,
+Export / import de monde (fichier),données,could,partial,no,remplace la galerie en ligne
+Mode jeu avec héros contrôlable,jeu,should,yes,no,
+Plateformes pointes portails,jeu,could,yes,no,
+Ennemis et collectibles,jeu,could,yes,no,
+Campagne de niveaux,jeu,could,yes,no,niveaux originaux
+Éditeur de musique chiptune,créatif,could,yes,no,
+Éditeur pixel art (100+ couleurs),créatif,could,yes,no,
+PWA installable hors ligne,technique,must,n/a,no,iPad Pro + iPhone
+Interface adaptée iPad et iPhone,technique,must,yes,no,
+Galerie en ligne et notation,social,skip,yes,no,skip : réseau et communauté
+Boutique abonnement Premium Mana,monétisation,skip,yes,no,skip : gratuit et local
+Contenus sous licence (films personnages tiers),contenu,skip,yes,no,skip : licences
+Défis quotidiens issus des joueurs,social,skip,yes,no,skip : communauté
