@@ -1,6 +1,6 @@
 :root{
-  --bg:#0d1117; --panel:#151b24; --panel2:#1d2531; --line:#2a3342; --text:#e8edf4; --muted:#8c99ab;
-  --accent:#ffb02e; --accent2:#ff6a00; --danger:#ff5a5a;
+  --bg:#0F1115; --panel:#1A1D24; --panel2:#232733; --line:#2C313C; --text:#E8EAF0; --muted:#8B93A7;
+  --accent:#7C9CFF; --accent2:#5A78D6; --danger:#ff5a5a;
   --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
   --sl:env(safe-area-inset-left,0px); --sr:env(safe-area-inset-right,0px);
 }
@@ -96,3 +96,6 @@ button.disc small{display:block;font-size:13px;font-weight:400;color:var(--muted
 .slots span{font-size:22px;color:var(--muted)}
 .fmsg{min-height:22px;text-align:center;font-weight:600}
 .recipes{max-height:92px;overflow:auto;font-size:13px;color:var(--muted)}
+
+/* Identité visuelle Minuit (v0.3.0) */
+body{font-family:"Avenir Next","Helvetica Neue",-apple-system,system-ui,sans-serif}

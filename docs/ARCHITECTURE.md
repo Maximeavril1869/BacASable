@@ -28,3 +28,19 @@ replica/               recon, matrice de fonctionnalités, architecture
 - `elements.js` : `STARTERS`, `RECIPES` (paires → résultat), `recipeFor`, `ALL_KEYS`.
 - `app.js` : état `found` (éléments découverts) et `recipesFound` dans `localStorage` (`bacasable.discovery`) ; monde dédié d'identifiant `decouverte` ; analyse périodique du monde pour découvrir les éléments apparus par réaction ; feuille « Table de fusion ».
 - Test : tous les éléments sont atteignables depuis les 4 de départ (`tests/engine.test.js`).
+
+## Identité visuelle (0.3.0, 2026-11-29)
+
+Palette « Minuit » (mode sombre uniquement, iPhone et iPad Pro toujours en sombre).
+
+| Rôle | Valeur |
+|---|---|
+| Fond | #0F1115 |
+| Surfaces | #1A1D24 / #232733 |
+| Bordures | #2C313C |
+| Texte | #E8EAF0 |
+| Texte secondaire | #8B93A7 |
+| Accent | #7C9CFF |
+
+Emplacement : bloc `:root` de `style.css` (`--bg`, `--panel`, `--text`, `--accent`…).
+Polices : Avenir Next (système iOS, rien n'est chargé depuis le réseau).

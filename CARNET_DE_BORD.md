@@ -1,5 +1,13 @@
 # Carnet de bord — BacASable
 
+## 2026-11-29 — 0.3.0 : nouvelle identité visuelle « Minuit » (mode sombre)
+
+- Palette A : fond #0F1115, surfaces #1A1D24 / #232733, bordures #2C313C, texte #E8EAF0, texte secondaire #8B93A7, accent #7C9CFF.
+- Polices : Avenir Next (polices système d'iOS, aucune police chargée depuis le réseau : l'app reste locale et hors ligne).
+- Couleurs : bloc `:root` de `style.css` (`--bg`, `--panel`, `--text`, `--accent`…).
+- Cache `bacasable-v2`.
+- Vérifié par captures navigateur (390×844, mode sombre) : aucune erreur de script. Rendu réel sur iPhone / iPad Pro à valider par l'auteur.
+
 ## 2026-11-15 (soir) — cadrage et recon
 - Cadrage validé : fusion The Sandbox + The Sandbox Evolution, PWA iPad Pro + iPhone, local, cœur du jeu d'abord.
 - Recon faite à partir de sources publiques. Fichiers : `replica/recon.md`, `replica/features.csv`.

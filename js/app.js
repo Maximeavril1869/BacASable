@@ -2,7 +2,7 @@ import { World, generateTemplate } from './engine.js';
 import { ELEMENTS, ID, CATS, SPECIALS, buildPalette, ANIM, STARTERS, RECIPES, recipeFor, ALL_KEYS, nameOf, colorsOf } from './elements.js';
 import * as store from './store.js';
 
-const VERSION = '0.2.0';
+const VERSION = '0.3.0';
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
 

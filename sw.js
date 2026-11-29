@@ -1,4 +1,4 @@
-const CACHE = 'bacasable-v1';
+const CACHE = 'bacasable-v2';
 const FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'js/app.js', 'js/engine.js', 'js/elements.js', 'js/store.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png'];
 
 self.addEventListener('install', (e) => {
