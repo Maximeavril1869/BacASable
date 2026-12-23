@@ -1,11 +1,11 @@
-const CACHE = 'bacasable-v2';
+const CACHE = 'bacasable-v3';
 const FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'js/app.js', 'js/engine.js', 'js/elements.js', 'js/store.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('bacasable-v') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 // Stale-while-revalidate : réponse immédiate depuis le cache, mise à jour en arrière-plan.
 self.addEventListener('fetch', (e) => {

@@ -1,5 +1,11 @@
 # Carnet de bord — BacASable
 
+## 2026-12-23 — 0.3.1 : correction du cache hors ligne
+
+1. Cause : tous les jeux partagent la même adresse GitHub Pages, donc le même espace de caches. À l'activation, `sw.js` effaçait tous les caches sauf le sien, y compris ceux des autres applications, qui ne s'ouvraient alors plus hors ligne.
+2. `sw.js` n'efface plus que les caches dont le nom commence par `bacasable-v`.
+3. Version affichée 0.3.1, cache `bacasable-v3`.
+
 ## 2026-11-29 — 0.3.0 : nouvelle identité visuelle « Minuit » (mode sombre)
 
 - Palette A : fond #0F1115, surfaces #1A1D24 / #232733, bordures #2C313C, texte #E8EAF0, texte secondaire #8B93A7, accent #7C9CFF.
