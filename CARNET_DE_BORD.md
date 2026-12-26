@@ -33,6 +33,10 @@
 - Fonctionnement : 4 éléments de départ (terre, eau, feu, graine) ; un élément qui apparaît dans le monde par réaction est découvert (analyse toutes les 12 images) ; la table de fusion combine 2 éléments (22 recettes originales, 26 éléments atteignables, vérifié par test). Le mur ne se débloque que par fusion. Progression globale dans `localStorage`, monde dédié `decouverte` (caché de « Mes mondes »), réinitialisable dans les réglages.
 - Vérifié dans Chrome : compteur au menu, éléments verrouillés « ??? », découverte par réaction (fumée), fusion terre + feu = lave, message « Rien ne se passe » pour une recette inconnue.
 
+## 2026-12-26 — 0.3.2 : plus de zoom au double appui
+
+- Correction : un double appui zoomait l’écran sur iPhone. `touch-action: manipulation` posé sur tous les éléments, et garde sur `touchend` (le second appui est rejoué en clic).
+
 ## À faire
 - Test sur iPad Pro et iPhone (gestes, performance du grand monde).
 - Tornade, outil cercle, électricité, vie ambiante.
